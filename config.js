@@ -10,7 +10,7 @@
  */
 window.SIMULADOR_CONFIG = {
   // Correo institucional del docente que recibe el informe PDF en LaTeX
-  docenteEmail: 'mvillenam@udr.edu.ec',
+  docenteEmail: 'mvillena@ecotec.edu.ec',
 
   // Subtítulo institucional
   institucion: 'Estadística Inferencial · Pruebas de Hipótesis y ANOVA',

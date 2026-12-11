@@ -6,7 +6,7 @@
 
   const CFG = Object.assign(
     {
-      docenteEmail: 'mvillenam@udr.edu.ec',
+      docenteEmail: 'mvillena@ecotec.edu.ec',
       institucion: 'Estadística Inferencial · Pruebas de Hipótesis y ANOVA',
       backendType: 'apps_script',
       backendUrl: '',

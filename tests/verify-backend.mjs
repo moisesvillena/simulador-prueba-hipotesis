@@ -122,7 +122,7 @@ const submitData = JSON.parse(sandbox.doPost({
 assert.strictEqual(submitData.nota, 80);
 assert.strictEqual(submitData.pdfMethod, 'pdflatex');
 assert.strictEqual(sentEmails.length, 1);
-assert.strictEqual(sentEmails[0].to, 'mvillenam@udr.edu.ec');
+assert.strictEqual(sentEmails[0].to, 'mvillena@ecotec.edu.ec');
 assert.strictEqual(sentEmails[0].attachments.length, 1);
 
 // 3. Replay protection

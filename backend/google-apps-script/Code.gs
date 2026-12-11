@@ -6,11 +6,11 @@
  * 2. Cero respuestas en el navegador (inmune a F12).
  * 3. Guarda las notas en Google Sheets ("Resultados - Simulador de Prueba de Hipótesis"),
  *    compila un PDF oficial en LaTeX (pdflatex, con tablas ANOVA profesionales) y lo
- *    envía adjunto a mvillenam@udr.edu.ec.
+ *    envía adjunto a mvillena@ecotec.edu.ec.
  */
 
 const CONFIG = {
-  DOCENTE_EMAIL: 'mvillenam@udr.edu.ec',
+  DOCENTE_EMAIL: 'mvillena@ecotec.edu.ec',
   EXAM_QUESTION_COUNT: 10,
   EXAM_DURATION_MINUTES: 35,
   PASSING_SCORE_PERCENT: 60,
