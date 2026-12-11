@@ -19,7 +19,7 @@ window.SIMULADOR_CONFIG = {
   backendType: 'apps_script',
 
   // URL del servidor seguro (Google Apps Script Web App)
-  backendUrl: '',
+  backendUrl: 'https://script.google.com/macros/s/AKfycbwFyOFBIc3yqAO8Ufk2vkEgDziB6tZSQ86MNGmG_YNQyCAKvAR-UuLXtQ4yJ7iFQVCa/exec',
 
   // Solo necesario si backendType === 'supabase'
   supabaseAnonKey: '',
