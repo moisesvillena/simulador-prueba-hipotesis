@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de Pruebas de Hipótesis y ANOVA (Estadística Inferencial): pruebas Z, t de Student, proporciones, análisis de varianza y examen seguro.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Simulador de Pruebas de Hipótesis y ANOVA · Estadística Inferencial</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e1b4b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fbbf24' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='26'%3EH0%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      },
+      startup: {
+        ready: () => {
+          window.__mathJaxLoaded = true;
+          MathJax.startup.defaultReady();
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async onerror="window.__mathJaxFailed = true;"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============ ENCABEZADO ============ -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">H₀</div>
+        <div class="brand-text">
+          <h1>Simulador de Pruebas de Hipótesis y ANOVA</h1>
+          <p id="headerSubtitle">Estadística Inferencial · Pruebas de Hipótesis y ANOVA</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="security-pill preview" id="securityBadge">Vista previa local</span>
+        <span class="session-pill" id="sessionId">Sesión #------</span>
+      </div>
+    </header>
+
+    <!-- ============ NAVEGACIÓN ============ -->
+    <nav class="app-nav" aria-label="Secciones del simulador">
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" id="tab-teoria" data-tab="teoria">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Teoría y Fórmulas
+        </button>
+        <button type="button" class="tab-btn" id="tab-practica" data-tab="practica">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Práctica Aleatoria
+        </button>
+        <button type="button" class="tab-btn" id="tab-examen" data-tab="examen">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          Examen Final
+        </button>
+      </div>
+      <button type="button" class="btn-table-ref no-print" id="btnOpenRefTable">
+        Tablas Z, t y F
+      </button>
+    </nav>
+
+    <main>
+      <!-- ============ MÓDULO 1: TEORÍA ============ -->
+      <section id="teoria" class="section active" aria-labelledby="headingTeoria">
+        <div class="section-head">
+          <h2 id="headingTeoria">Guía Teórica: Pruebas de Hipótesis y ANOVA</h2>
+          <p>Domina los cinco pasos de contraste de hipótesis para medias ($Z$ y $t$), proporciones ($Z$) y análisis de varianza de un factor (ANOVA $F$).</p>
+        </div>
+
+        <div class="theory-grid">
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Los 5 Pasos de una Prueba de Hipótesis</h3>
+              <span class="theory-num">01</span>
+            </div>
+            <div class="formula-box">$$H_0 \text{ (igualdad)} \quad \text{vs.} \quad H_1 \text{ (}\neq,\; >,\; <\text{)}$$</div>
+            <div class="example-box"><strong>Procedimiento:</strong> (1) Plantear $H_0$ y $H_1$; (2) Fijar $\alpha$; (3) Calcular estadístico ($Z$, $t$ o $F$); (4) Definir región crítica; (5) Rechazar o no rechazar $H_0$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Prueba $Z$ para una Media ($n \ge 30$)</h3>
+              <span class="theory-num">02</span>
+            </div>
+            <div class="formula-box">$$Z = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}$$</div>
+            <div class="example-box"><strong>Región de rechazo:</strong> Bilateral $|Z| > z_{\alpha/2}$; cola derecha $Z > z_\alpha$; cola izquierda $Z < -z_\alpha$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Prueba $t$ para una Media ($n < 30$)</h3>
+              <span class="theory-num">03</span>
+            </div>
+            <div class="formula-box">$$t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}, \qquad gl = n - 1$$</div>
+            <div class="example-box"><strong>Uso:</strong> Población aproximadamente normal, muestra pequeña ($n < 30$) y $\sigma$ desconocida. Busca $t_c$ con $gl = n - 1$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Prueba $Z$ para una Proporción ($p$)</h3>
+              <span class="theory-num">04</span>
+            </div>
+            <div class="formula-box">$$Z = \frac{\hat{p} - p_0}{\sqrt{\dfrac{p_0(1 - p_0)}{n}}}, \qquad \hat{p} = \frac{x}{n}$$</div>
+            <div class="example-box"><strong>Importante:</strong> En el denominador se utiliza $p_0(1-p_0)$ (asumiendo $H_0$ verdadera), no $\hat{p}(1-\hat{p})$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>ANOVA de un Factor ($k \ge 3$ medias)</h3>
+              <span class="theory-num">05</span>
+            </div>
+            <div class="formula-box">$$F = \frac{MC_{\text{trat}}}{MC_{\text{error}}} = \frac{SC_{\text{trat}} / (k - 1)}{SC_{\text{error}} / (N - k)}$$</div>
+            <div class="example-box"><strong>Hipótesis:</strong> $H_0: \mu_1 = \mu_2 = \dots = \mu_k$ vs $H_1$: al menos una difiere. Grados de libertad: $gl_1 = k - 1$, $gl_2 = N - k$.</div>
+          </article>
+
+          <article class="theory-card">
+            <div class="theory-card-top">
+              <h3>Sumas de Cuadrados en ANOVA y Decisión</h3>
+              <span class="theory-num">06</span>
+            </div>
+            <div class="formula-box">$$SC_{\text{trat}} = \sum n_i(\bar{x}_i - \bar{x}_G)^2, \quad SC_{\text{error}} = \sum\sum (x_{ij} - \bar{x}_i)^2$$</div>
+            <div class="example-box"><strong>Decisión ANOVA:</strong> Siempre es prueba de <em>cola derecha</em>. Si $F > F_{\alpha;\, gl_1, gl_2}$, se rechaza $H_0$ (existe diferencia significativa entre tratamientos).</div>
+          </article>
+        </div>
+
+        <div class="ref-tables-grid">
+          <div class="ref-card">
+            <h3>Tabla $Z$ (Normal Estándar)</h3>
+            <table class="stat-table" id="theoryZTable"></table>
+          </div>
+          <div class="ref-card">
+            <h3>Tabla $t$ de Student ($gl = n - 1$)</h3>
+            <table class="stat-table" id="theoryTTable"></table>
+          </div>
+          <div class="ref-card">
+            <h3>Tabla $F$ de Fisher (ANOVA)</h3>
+            <table class="stat-table" id="theoryFTable"></table>
+          </div>
+        </div>
+
+        <div class="section-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="btnGoPractice">Comenzar Práctica →</button>
+          <button type="button" class="btn btn-outline btn-lg" id="btnGoExam">Ir al Examen Final</button>
+        </div>
+      </section>
+
+      <!-- ============ MÓDULO 2: PRÁCTICA ============ -->
+      <section id="practica" class="section" aria-labelledby="headingPractica">
+        <div class="section-head">
+          <h2 id="headingPractica">Módulo de Práctica</h2>
+          <p>Practica con ejercicios aleatorios de pruebas $Z$, pruebas $t$, proporciones y ANOVA. Abre <strong>Tablas Z, t y F</strong> arriba cuando necesites valores críticos.</p>
+        </div>
+
+        <div class="filter-bar" id="practiceFilters" role="group" aria-label="Filtrar ejercicios por tema">
+          <button type="button" class="filter-chip active" data-cat="TODAS">Todos los temas</button>
+          <button type="button" class="filter-chip" data-cat="Prueba Z">Media (Prueba Z)</button>
+          <button type="button" class="filter-chip" data-cat="Prueba t">Media (Prueba t)</button>
+          <button type="button" class="filter-chip" data-cat="Proporción">Proporción (Z)</button>
+          <button type="button" class="filter-chip" data-cat="ANOVA">ANOVA (Prueba F)</button>
+          <button type="button" class="filter-chip" data-cat="Planteamiento">Planteamiento</button>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card ok">
+            <span class="metric-label">Correctas</span>
+            <span class="metric-value" id="pCorrect">0</span>
+          </div>
+          <div class="metric-card bad">
+            <span class="metric-label">Incorrectas</span>
+            <span class="metric-value" id="pIncorrect">0</span>
+          </div>
+          <div class="metric-card rem">
+            <span class="metric-label">Restantes</span>
+            <span class="metric-value" id="pRemaining">10</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="practiceProgress" style="width: 0%;"></div>
+        </div>
+
+        <div id="practiceContainer" class="exercise-card"></div>
+
+        <div class="exercise-footer">
+          <button type="button" class="btn btn-outline" id="btnPrevPractice" disabled>← Anterior</button>
+          <button type="button" class="btn btn-danger-soft" id="btnResetPractice">Generar nueva práctica</button>
+          <button type="button" class="btn btn-primary" id="btnNextPractice" disabled>Siguiente →</button>
+        </div>
+        <p class="keyboard-hint">Atajos de teclado: teclas A–D (o 1–4) para responder · flechas ← / → para navegar.</p>
+      </section>
+
+      <!-- ============ MÓDULO 3: EXAMEN FINAL ============ -->
+      <section id="examen" class="section" aria-labelledby="headingExamen">
+        <div class="section-head">
+          <h2 id="headingExamen">Examen Final</h2>
+          <p>Cada intento genera 10 problemas únicos (pruebas $Z$, $t$, proporciones y ANOVA). Las respuestas se califican en el servidor y se envía un informe PDF en LaTeX al docente.</p>
+        </div>
+
+        <div id="examStart" class="exam-intro">
+          <div id="backendSetupNotice" class="info-banner setup" style="display:none;">
+            <strong>Modo Vista Previa Local:</strong> Aún no se ha vinculado la URL de Google Apps Script en <code>config.js</code>. Cuando la conectes, las respuestas quedarán 100% ocultas ante F12, se guardarán en Google Sheets y llegará el informe PDF en LaTeX a <code>mvillenam@udr.edu.ec</code>.
+          </div>
+
+          <div class="exam-rules">
+            <div class="rule-box">
+              <strong id="ruleCount">10 preguntas</strong>
+              <span>Datos únicos por intento</span>
+            </div>
+            <div class="rule-box">
+              <strong id="ruleDuration">35 minutos</strong>
+              <span>Tiempo máximo</span>
+            </div>
+            <div class="rule-box">
+              <strong id="rulePass">60% mínima</strong>
+              <span>Nota aprobatoria</span>
+            </div>
+          </div>
+
+          <div class="student-card">
+            <h3>Datos del Estudiante</h3>
+            <p class="subtitle">Ten lista tu calculadora. Puedes consultar el botón <strong>Tablas Z, t y F</strong> arriba en cualquier momento del examen sin salir de la pestaña.</p>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="studentFirstName">Nombre <span class="req">*</span></label>
+                <input type="text" id="studentFirstName" class="input-control" placeholder="Ej. María" autocomplete="given-name" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label for="studentLastName">Apellido <span class="req">*</span></label>
+                <input type="text" id="studentLastName" class="input-control" placeholder="Ej. Villena" autocomplete="family-name" maxlength="60">
+              </div>
+              <div class="form-field">
+                <label for="studentEmail">Correo institucional <span class="opt">(opcional)</span></label>
+                <input type="email" id="studentEmail" class="input-control" placeholder="estudiante@udr.edu.ec" autocomplete="email" maxlength="100">
+              </div>
+              <div class="form-field">
+                <label for="studentCourse">Paralelo / Curso <span class="opt">(opcional)</span></label>
+                <input type="text" id="studentCourse" class="input-control" placeholder="Ej. Nivel 2 - Paralelo A" maxlength="40">
+              </div>
+            </div>
+
+            <div id="studentFormError" class="form-error" role="alert"></div>
+
+            <div class="info-banner mail">
+              <strong>Envío automático del informe PDF en LaTeX:</strong> <span id="targetEmailDisplay">mvillenam@udr.edu.ec</span>
+            </div>
+          </div>
+
+          <div class="section-cta">
+            <button type="button" class="btn btn-success btn-lg" id="btnStartExam">Iniciar Examen Final →</button>
+          </div>
+        </div>
+
+        <div id="examContent" style="display:none;">
+          <div class="exam-topbar">
+            <div class="timer-badge" id="timer">35:00</div>
+            <div class="student-tag" id="examStudentBadge">Estudiante</div>
+            <span class="question-counter" id="examCounter">Pregunta 1 de 10</span>
+          </div>
+
+          <div id="tabWarningBar" class="tab-warning-bar" role="status"></div>
+          <div class="exam-dots" id="examDots" aria-label="Navegación de preguntas"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="examProgress" style="width: 0%;"></div>
+          </div>
+
+          <div id="examContainer" class="exercise-card"></div>
+
+          <div class="exercise-footer">
+            <button type="button" class="btn btn-outline" id="btnPrevExam" disabled>← Anterior</button>
+            <button type="button" class="btn btn-primary" id="btnNextExam" disabled>Siguiente →</button>
+          </div>
+        </div>
+
+        <div id="examResult" class="result-summary" style="display:none;"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Simulador de Pruebas de Hipótesis y ANOVA · Estadística Inferencial</span>
+      <span>Ejercicios paramétricos aleatorios · Material universitario</span>
+    </footer>
+  </div>
+
+  <!-- Modal de confirmación -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle">¿Finalizar y enviar examen?</h3>
+      <p id="confirmModalMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirmModalCancel">Seguir respondiendo</button>
+        <button type="button" class="btn btn-success" id="confirmModalOk">Finalizar y enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Tablas Z, t y F -->
+  <div class="modal-backdrop" id="refTableModal" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="refModalTitle" style="margin:0;">Tablas de Valores Críticos ($Z$, $t$ y $F$)</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCloseRefTable">Cerrar ✕</button>
+      </div>
+      <p>Consulta aquí los valores críticos estándar para pruebas de 1 cola, 2 colas y análisis ANOVA ($F$ de Fisher, cola derecha).</p>
+      <div class="ref-tables-grid" style="margin-top:0;">
+        <div class="ref-card">
+          <h3>Normal Estándar $Z$</h3>
+          <table class="stat-table" id="modalZTable"></table>
+        </div>
+        <div class="ref-card">
+          <h3>Student $t$ ($gl = n - 1$)</h3>
+          <table class="stat-table" id="modalTTable"></table>
+        </div>
+        <div class="ref-card">
+          <h3>Fisher $F$ (ANOVA)</h3>
+          <table class="stat-table" id="modalFTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="hypothesis-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
