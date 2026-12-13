@@ -602,3 +602,384 @@ body {
   .app-shell { box-shadow: none; border: none; }
   .app-nav, .app-footer, .no-print, .delivery-actions { display: none !important; }
 }
+
+
+/* ==========================================================================
+   OPTIMIZACIÓN MOBILE-FRIENDLY Y ANTI-RECORTE DE FÓRMULAS (MÓVIL Y TABLET)
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.app-shell,
+.section,
+.exercise-card,
+.theory-card,
+.ref-card,
+.laws-summary-card,
+.review-item,
+.student-card,
+.delivery-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Evita que una fórmula MathJax ancha expanda el Grid fuera de la pantalla */
+.options-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.option-btn {
+  min-width: 0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.option-btn > span:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overflow-wrap: anywhere;
+  padding: 2px 0;
+}
+
+.question-prompt,
+.feedback-panel,
+.formula-box,
+.example-box,
+.review-item {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  -webkit-overflow-scrolling: touch;
+}
+
+mjx-container {
+  max-width: 100%;
+}
+
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 0;
+    background: var(--bg-surface);
+  }
+
+  .app-shell {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    min-height: 100vh;
+  }
+
+  .app-header {
+    padding: 16px 14px 14px;
+    gap: 10px;
+  }
+
+  .brand-group {
+    gap: 11px;
+    width: 100%;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    font-size: 1.12rem;
+    border-radius: 11px;
+  }
+
+  .brand-text {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-text h1 {
+    font-size: 1.14rem;
+    line-height: 1.22;
+  }
+
+  .brand-text p {
+    font-size: 0.8rem;
+  }
+
+  .header-meta {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .security-pill,
+  .session-pill {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+
+  .app-nav {
+    padding: 6px 8px 8px;
+    gap: 6px;
+  }
+
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+
+  .tab-btn {
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 4px 10px;
+    font-size: 0.76rem;
+    line-height: 1.18;
+    text-align: center;
+  }
+
+  .tab-btn::after {
+    left: 6px;
+    right: 6px;
+  }
+
+  .btn-table-ref {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    margin-bottom: 2px;
+  }
+
+  .section {
+    padding: 16px 12px 28px;
+    min-height: auto;
+  }
+
+  .section-head {
+    margin-bottom: 14px;
+  }
+
+  .section-head h2 {
+    font-size: 1.24rem;
+  }
+
+  .section-head p {
+    font-size: 0.87rem;
+  }
+
+  /* Barra de filtros deslizable en 1 sola fila compacta */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-chip {
+    flex-shrink: 0;
+    font-size: 0.79rem;
+    padding: 7px 12px;
+    white-space: nowrap;
+  }
+
+  /* Métricas compactas en 3 columnas */
+  .metrics-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .metric-card {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 9px 6px;
+    text-align: center;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+  }
+
+  .metric-value {
+    font-size: 1.22rem;
+  }
+
+  .progress-track {
+    margin-bottom: 14px;
+  }
+
+  /* Tarjeta de ejercicio y opciones sin recortes */
+  .exercise-card {
+    padding: 14px 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  .question-meta {
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+
+  .category-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+
+  .question-counter {
+    font-size: 0.78rem;
+  }
+
+  .question-prompt {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    padding: 13px 12px;
+    margin-bottom: 14px;
+  }
+
+  .options-list {
+    gap: 9px;
+  }
+
+  .option-btn {
+    padding: 11px 12px;
+    gap: 10px;
+    font-size: 0.93rem;
+    min-height: 48px;
+  }
+
+  .option-btn:hover:not(.disabled) {
+    transform: none;
+  }
+
+  .option-letter {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .feedback-panel {
+    margin-top: 14px;
+    padding: 12px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  mjx-container {
+    font-size: 0.92em !important;
+  }
+
+  /* Reglas y formularios del examen */
+  .exam-rules {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .rule-box {
+    padding: 10px 6px;
+  }
+
+  .rule-box strong {
+    font-size: 0.92rem;
+  }
+
+  .rule-box span {
+    font-size: 0.72rem;
+  }
+
+  .student-card {
+    padding: 16px 14px;
+  }
+
+  .input-control {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .exam-topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .timer-badge {
+    font-size: 0.94rem;
+    padding: 6px 13px;
+  }
+
+  .exam-dots {
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .exam-dot {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+
+  .theory-card {
+    padding: 15px 14px;
+  }
+
+  .formula-box,
+  .example-box {
+    padding: 10px;
+    font-size: 0.88rem;
+  }
+
+  .laws-summary-card,
+  .ref-card {
+    padding: 14px 12px;
+  }
+
+  .laws-table,
+  .stat-table,
+  .data-table {
+    font-size: 0.8rem;
+  }
+
+  .laws-table th,
+  .laws-table td,
+  .stat-table th,
+  .stat-table td,
+  .data-table th,
+  .data-table td {
+    padding: 6px 7px;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-box,
+  .modal-box.wide {
+    padding: 16px 12px;
+    max-height: 90vh;
+  }
+
+  .exercise-footer {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .score-display {
+    font-size: 2.6rem;
+  }
+}
